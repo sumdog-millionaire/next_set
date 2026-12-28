@@ -1,6 +1,17 @@
-# <Project name>
+# CLAUDE.md
 
-<What this is and who it is for, in a sentence or two.> The stack, the layout, where code belongs and the commands are in the README, loaded here:
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Next Set is Benedict's personal workout app, with one user, built to replace the Strong app. It tells him which session to do today, what weight to use and why, and what to do when a machine is taken. Speed and reliability in a busy gym matter more than breadth of features.
+
+**The brief is `data/initial_info.md`. Read the sections that bear on your task before you design or build anything.** This repo is public and the brief holds personal details, so git ignores it: keep those details out of commits and issues, and ask Benedict for the file if it is missing. It labels each item Asked, Agreed, Suggested or Open:
+
+- The training programme (section 3) and the progression rules (section 4) are Agreed. Do not redesign them. Section 4 holds the test cases that the progression code must pass.
+- A Suggested or Open item is not a decision. Ask Benedict before you build on one.
+
+**The code is still the unchanged template, and its stack is not agreed for this project.** The brief asks for a mobile app and suggests one that works offline with a mini PC behind it. The template is a web frontend with a Google Cloud backend. Settle that with Benedict before the first build, then correct the README and delete this paragraph.
+
+The template's stack, its layout, where code belongs and the commands are in the README, loaded here:
 
 @README.md
 
@@ -79,9 +90,26 @@ Write or run tests only when the user asks for them. This holds even where perso
 When the user asks for tests:
 
 - `tests/backend/` mirrors `backend/`, and a test file is named `test_<module>.py`.
+- Run one file with `uv run pytest tests/backend/shared/utils/test_retry.py`, and one test by adding `::<test name>`.
 - `uv run pytest` runs offline. Mark a test that reaches a live service `@pytest.mark.integration`.
 - A test's name says what should happen. `pytest.raises` names the exact error type.
 - A value from config is read from config, never copied into the test.
+
+## Agent skills
+
+Git ignores `docs/` and `GLOSSARY.md`, because this repo is public. They exist only in Benedict's main checkout, so never commit them.
+
+### Issue tracker
+
+Issues live in Linear, in the `Next Set` project of the Sumplexity team (`SUM`), never in GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, each named after its role. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one glossary, one ADR folder and one DDR register at `docs/ddr/register.csv`. See `docs/agents/domain.md`.
 
 ## Which guidance wins
 

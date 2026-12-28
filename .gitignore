@@ -37,6 +37,10 @@ CLAUDE.local.md
 !.claude/skills/
 !.claude/settings.json
 
+# Planning docs and decision records may hold personal details, and this repo is public
+/docs/
+/GLOSSARY.md
+
 # Local planning and scratch work
 taskdocs/
 plans/
