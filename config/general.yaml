@@ -1,0 +1,14 @@
+# Settings that are the same in every environment; per-environment values and secrets are in .env.
+
+llm:
+  # Where Google runs the model. "global" has the best availability; use "eu" when data must stay in the EU.
+  location: global
+  # Resends after a rate limit, a server error or a dropped connection, with growing waits that honour Retry-After.
+  max_retries: 10
+  # Unlike max_retries, these ask again after a reply that arrived but did not fit its output type.
+  reply_retries: 2
+  # Across the process, so bursts of calls queue rather than trip the rate limit.
+  max_concurrent_calls: 200
+  # Current names and retirement dates: https://docs.cloud.google.com/gemini/platform/models/model-versions
+  main_model: gemini-3.8-flash
+  small_model: gemini-3.5-flash-lite

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node and Vite
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Environment: only the examples are committed
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.code-workspace
+
+# CLAUDE.md is the committed guidance; a personal override stays local
+CLAUDE.local.md
+# Project skills and shared settings are committed; every other .claude file is personal
+.claude/*
+!.claude/skills/
+!.claude/settings.json
+
+# Local planning and scratch work
+taskdocs/
+plans/
+/tmp/
+
+# Data and outputs, wherever they appear; a .gitkeep preserves the folder
+**/data/*
+!**/data/.gitkeep
+**/output/*
+!**/output/.gitkeep

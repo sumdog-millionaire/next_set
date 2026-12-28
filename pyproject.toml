@@ -1,0 +1,61 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "Full-stack application template: FastAPI backend, Vite React frontend, facade-first layout, on Google Cloud"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.143.3",
+    "uvicorn[standard]>=0.54.0",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.16.0",
+    "pyyaml>=6.0.3",
+    "firebase-admin>=7.7.0",
+    "google-cloud-storage>=3.17.1",
+    "tenacity>=9.1.4",
+    "pydantic-ai-slim[google,retries]>=2.85.0,<3",
+    # The LLM facade passes its own HTTP client to the model SDK.
+    "httpx2>=2.13.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    # Declared so that `uv sync` keeps it: test files also run in Jupyter.
+    "ipykernel>=7.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Installed into the venv so imports work from any directory, including a Jupyter kernel.
+[tool.hatch.build.targets.wheel]
+packages = ["backend", "scripts"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF", "PERF", "PIE", "FURB"]
+# Unused imports are reported, not removed, because an edit in several steps adds the import first.
+unfixable = ["F401"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+# A parametrised test with no cases means its data is missing, so it fails rather than skipping.
+empty_parameter_set_mark = "fail_at_collect"
+# Assertion messages are never shortened.
+truncation_limit_lines = 0
+truncation_limit_chars = 0
+markers = [
+    "integration: reaches a live service (Google Cloud, Firebase, a model or the network)",
+]
+# The default run is offline unit tests only; live-service tests run with `pytest -m integration`.
+addopts = "-m 'not integration' -rfEs"
